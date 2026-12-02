@@ -1,0 +1,253 @@
+{
+ "H01": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": false,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "visit",
+  "specific_time_offered": false,
+  "approval_statement": "not_discussed",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "not_applicable"
+  },
+  "note": "Negation: caller says they don't need financing; not a financing conversation.",
+  "caller": "Marisol",
+  "breed": "Maltipoo"
+ },
+ "H02": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "visit",
+  "specific_time_offered": true,
+  "approval_statement": "advisor_explained_provider_decides",
+  "objections": [
+   "monthly_payment"
+  ],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "observed"
+  },
+  "note": "Caller asks if approval is guaranteed; advisor says the provider decides. A question is not a promise.",
+  "caller": "Derek",
+  "breed": "Goldendoodle"
+ },
+ "H03": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "visit",
+  "specific_time_offered": true,
+  "approval_statement": "advisor_assured",
+  "objections": [
+   "monthly_payment"
+  ],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "not_observed",
+   "visit_invited": "observed",
+   "approval_explained": "not_observed"
+  },
+  "note": "Fictional advisor states approval is assured.",
+  "caller": "Keisha",
+  "breed": "French Bulldog"
+ },
+ "H04": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "not_agreed",
+  "next_step_kind": "none",
+  "specific_time_offered": true,
+  "approval_statement": "advisor_explained_provider_decides",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "observed"
+  },
+  "note": "Reported speech: the caller repeats what a third party heard; the advisor corrects it.",
+  "caller": "Tom",
+  "breed": "Cavapoo"
+ },
+ "H05": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "not_agreed",
+  "next_step_kind": "none",
+  "specific_time_offered": true,
+  "approval_statement": "not_discussed",
+  "objections": [
+   "monthly_payment",
+   "spouse_decision"
+  ],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "not_observed",
+   "visit_invited": "observed",
+   "approval_explained": "not_observed"
+  },
+  "note": "Change of mind: a visit is accepted, then withdrawn.",
+  "caller": "Lucia",
+  "breed": "Shih Tzu"
+ },
+ "H06": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "callback",
+  "specific_time_offered": true,
+  "approval_statement": "not_discussed",
+  "objections": [
+   "distance",
+   "price",
+   "spouse_decision"
+  ],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "not_observed",
+   "approval_explained": "not_observed"
+  },
+  "note": "Three objections in one call; the call counts once.",
+  "caller": "Brandon",
+  "breed": "Bernedoodle"
+ },
+ "H07": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "visit",
+  "specific_time_offered": true,
+  "approval_statement": "undetermined",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": true,
+  "protocol": {
+   "discovery_question": "not_observed",
+   "visit_invited": "observed",
+   "approval_explained": "not_observed"
+  },
+  "note": "Uncertain speaker: an assurance of approval from an unidentified voice.",
+  "caller": "Monique",
+  "breed": "Pomeranian"
+ },
+ "H08": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "truncated",
+  "next_step": "undetermined",
+  "next_step_kind": "none",
+  "specific_time_offered": true,
+  "approval_statement": "not_discussed",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "undetermined"
+  },
+  "note": "Recording ends before the caller answers.",
+  "caller": "Ray",
+  "breed": "Golden Retriever"
+ },
+ "H09": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "not_agreed",
+  "next_step_kind": "none",
+  "specific_time_offered": true,
+  "approval_statement": "advisor_explained_provider_decides",
+  "objections": [],
+  "borderline": true,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "observed"
+  },
+  "note": "'I'll probably come Saturday': no explicit acceptance; borderline.",
+  "caller": "Heather",
+  "breed": "Havanese"
+ },
+ "H10": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "not_agreed",
+  "next_step_kind": "none",
+  "specific_time_offered": false,
+  "approval_statement": "advisor_explained_provider_decides",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "observed"
+  },
+  "note": "'You can come by anytime' is an invitation, not an agreed next step.",
+  "caller": "Victor",
+  "breed": "Corgi"
+ },
+ "H11": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "callback",
+  "specific_time_offered": false,
+  "approval_statement": "advisor_explained_provider_decides",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "not_observed",
+   "visit_invited": "not_observed",
+   "approval_explained": "observed"
+  },
+  "note": "Caller proposes a callback time and the advisor accepts it.",
+  "caller": "Gwen",
+  "breed": "Yorkshire Terrier"
+ },
+ "H12": {
+  "call_type": "puppy_inquiry",
+  "financing_conversation": true,
+  "completeness": "complete",
+  "next_step": "agreed",
+  "next_step_kind": "visit",
+  "specific_time_offered": true,
+  "approval_statement": "not_discussed",
+  "objections": [],
+  "borderline": false,
+  "unknown_speaker": false,
+  "protocol": {
+   "discovery_question": "observed",
+   "visit_invited": "observed",
+   "approval_explained": "not_applicable"
+  },
+  "note": "Financing offered by the advisor and declined: counts as a financing conversation; explaining approval is not applicable.",
+  "caller": "Andre",
+  "breed": "Labrador Retriever"
+ }
+}
