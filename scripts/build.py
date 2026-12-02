@@ -175,12 +175,30 @@ def main():
         kf = keymap.get(f, f)
         miss = [r["call_id"] for r in rows if r[f] != key[r["call_id"]][kf]]
         vs_key[f] = dict(matched=300 - len(miss), total=300, mismatched=miss)
+    for f in FIELDS:
+        kf = keymap.get(f, f)
+        vs_key[f]["details"] = [dict(call_id=c, key=key[c][kf], extraction=next(r[f] for r in rows if r["call_id"] == c))
+                                for c in vs_key[f]["mismatched"]]
     held = {}
     for r in rows:
         k = key[r["call_id"]]
         if k.get("hard_case"):
-            ok = all(r[f] == k[keymap.get(f, f)] for f in ("financing_conversation", "next_step_status", "approval_status", "completeness"))
-            held[k["hard_case"]] = dict(call_id=r["call_id"], held_out=k["held_out"], matched=ok, note=k.get("note"))
+            checked = ("financing_conversation", "next_step_status", "approval_status", "completeness")
+            missed = [f for f in checked if r[f] != k[keymap.get(f, f)]]
+            held[k["hard_case"]] = dict(call_id=r["call_id"], held_out=k["held_out"], matched=not missed,
+                                        checked_fields=list(checked), missed_fields=missed,
+                                        key={f: k[keymap.get(f, f)] for f in missed},
+                                        extraction={f: r[f] for f in missed}, note=k.get("note"))
+
+    # Loose-wording lines picked for the page: every one must pass the same quote check.
+    picked = json.loads((ROOT / "review" / "loose_wording_lines.json").read_text())
+    hesitation = {}
+    for cid in borderline:
+        ev = picked.get(cid)
+        assert ev, f"no loose-wording line picked for {cid}"
+        ok, why = check_evidence(calls[cid], ev)
+        assert ok, (cid, why)
+        hesitation[cid] = [ev["turn"], ev["speaker"], ev["quote"]]
 
     # Quote checks.
     qc = Counter(e["reason"] for e in evid)
@@ -206,7 +224,7 @@ def main():
 
     results = dict(
         q1=dict(result=base, population=[dict(call_id=c, category=cat, borderline=b) for c, cat, b in pop],
-                borderline=borderline, exclusion_matrix=matrix,
+                borderline=borderline, hesitation=hesitation, exclusion_matrix=matrix,
                 sql_duckdb=sql("q1_financing_next_step.sql"),
                 sql_bigquery=(ROOT / "sql" / "bigquery" / "q1_financing_next_step.sql").read_text()),
         q2=dict(groups=q2, sql_duckdb=sql("q2_approval_statements.sql")),

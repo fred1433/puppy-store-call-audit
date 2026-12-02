@@ -29,6 +29,13 @@ for row in q1["exclusion_matrix"]:
 q = R["checks"]["quotes"]
 assert q["found"] + q["rejected"] == q["total"]
 assert R["q3"]["sales_tables"] == 0
+# Every loose-wording call has its hesitating line, and each passed the quote check in build.py.
+assert sorted(q1["hesitation"]) == sorted(q1["borderline"])
+# Disagreements with the key are reported with both values.
+for f, v in R["checks"]["vs_key"].items():
+    assert [d["call_id"] for d in v["details"]] == v["mismatched"], f
+for h in R["checks"]["hard_cases"].values():
+    assert h["matched"] == (not h["missed_fields"])
 
 # Repo hygiene: no em dash anywhere in the text files.
 bad = [str(p) for p in ROOT.rglob("*") if p.is_file() and ".venv" not in p.parts and p.suffix in (".py", ".md", ".sql", ".jsonl", ".json", ".txt")

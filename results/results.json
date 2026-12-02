@@ -601,6 +601,58 @@
    "C-239",
    "C-270"
   ],
+  "hesitation": {
+   "C-026": [
+    10,
+    "Caller",
+    "so that could work. I'll tell him tonight"
+   ],
+   "C-069": [
+    10,
+    "Caller",
+    "Probably. I'll try to make it."
+   ],
+   "C-080": [
+    8,
+    "Caller",
+    "Yeah, that should work."
+   ],
+   "C-117": [
+    12,
+    "Caller",
+    "Saturday at ten thirty... yes, I think we can do that."
+   ],
+   "C-134": [
+    10,
+    "Caller",
+    "Thursday at five thirty... you know what, yes"
+   ],
+   "C-182": [
+    10,
+    "Caller",
+    "I'd like to. Let me look at the numbers first."
+   ],
+   "C-204": [
+    8,
+    "Caller",
+    "I'll probably come Saturday, maybe in the morning."
+   ],
+   "C-226": [
+    10,
+    "Caller",
+    "I think we can do that."
+   ],
+   "C-239": [
+    10,
+    "Caller",
+    "Yeah, that should work."
+   ],
+   "C-270": [
+    10,
+    "Caller",
+    "Probably. I'll try to make it."
+   ]
+  },
   "exclusion_matrix": [
    {
     "eligible": 115,
@@ -20058,7 +20110,7 @@
     ]
    }
   ],
-  "sql_duckdb": "-- In financing conversations, how often is a next step explicitly agreed?\n-- One row per call: a call with three objections still counts once.\nWITH fin AS (\n  SELECT call_id, completeness, next_step_status\n  FROM extraction\n  WHERE financing_conversation\n    AND call_id NOT IN (SELECT call_id FROM excluded)\n)\nSELECT\n  (SELECT count(*) FROM extraction WHERE financing_conversation)                  AS eligible,\n  (SELECT count(*) FROM excluded)                                                 AS excluded_by_reviewer,\n  count(*) FILTER (WHERE completeness = 'truncated')                              AS incomplete,\n  count(*) FILTER (WHERE completeness = 'complete'\n                     AND next_step_status = 'undetermined')                       AS undetermined,\n  count(*) FILTER (WHERE completeness = 'complete'\n                     AND next_step_status IN ('agreed', 'not_agreed'))            AS denominator,\n  count(*) FILTER (WHERE completeness = 'complete'\n                     AND next_step_status = 'agreed')                             AS numerator\nFROM fin;\n",
+  "sql_duckdb": "-- In financing conversations, how often is a next step explicitly agreed?\n-- One row per call: a call counts once.\nWITH fin AS (\n  SELECT call_id, completeness, next_step_status\n  FROM extraction\n  WHERE financing_conversation\n    AND call_id NOT IN (SELECT call_id FROM excluded)\n)\nSELECT\n  (SELECT count(*) FROM extraction WHERE financing_conversation)                  AS eligible,\n  (SELECT count(*) FROM excluded\n    WHERE call_id IN (SELECT call_id FROM extraction WHERE financing_conversation)) AS excluded_by_reviewer,\n  count(*) FILTER (WHERE completeness = 'truncated')                              AS incomplete,\n  count(*) FILTER (WHERE completeness = 'complete'\n                     AND next_step_status = 'undetermined')                       AS undetermined,\n  count(*) FILTER (WHERE completeness = 'complete'\n                     AND next_step_status IN ('agreed', 'not_agreed'))            AS denominator,\n  count(*) FILTER (WHERE completeness = 'complete'\n                     AND next_step_status = 'agreed')                             AS numerator\nFROM fin;\n",
   "sql_bigquery": "-- GoogleSQL variant of q1. Written against the BigQuery docs, not run on BigQuery.\nSELECT\n  COUNT(*) AS eligible,\n  COUNTIF(call_id IN UNNEST(@excluded_call_ids)) AS excluded_by_reviewer,\n  COUNTIF(call_id NOT IN UNNEST(@excluded_call_ids) AND completeness = 'truncated') AS incomplete,\n  COUNTIF(call_id NOT IN UNNEST(@excluded_call_ids) AND completeness = 'complete'\n          AND next_step.status = 'undetermined') AS undetermined,\n  COUNTIF(call_id NOT IN UNNEST(@excluded_call_ids) AND completeness = 'complete'\n          AND next_step.status IN ('agreed', 'not_agreed')) AS denominator,\n  COUNTIF(call_id NOT IN UNNEST(@excluded_call_ids) AND completeness = 'complete'\n          AND next_step.status = 'agreed') AS numerator\nFROM call_audit.call_extractions\nWHERE financing_conversation\n  AND extraction_version = @extraction_version\n  AND call_date BETWEEN @start_date AND @end_date;\n"
  },
  "q2": {
@@ -20123,7 +20175,7 @@
     ]
    }
   ],
-  "sql_duckdb": "-- Calls where financing approval came up, by what the advisor said.\nSELECT approval_status,\n       count(*) AS calls,\n       list(call_id ORDER BY call_id) AS call_ids\nFROM extraction\nWHERE approval_status <> 'not_discussed'\nGROUP BY approval_status\nORDER BY calls DESC;\n"
+  "sql_duckdb": "-- Calls where approval or lender terms came up, or the call cut off before it could be told,\n-- grouped by what the advisor said. 'undetermined' = voice not identified, or recording cut off.\nSELECT approval_status,\n       count(*) AS calls,\n       list(call_id ORDER BY call_id) AS call_ids\nFROM extraction\nWHERE approval_status <> 'not_discussed'\nGROUP BY approval_status\nORDER BY calls DESC;\n"
  },
  "q3": {
   "sales_tables": 0,
@@ -20143,22 +20195,26 @@
    "call_type": {
     "matched": 300,
     "total": 300,
-    "mismatched": []
+    "mismatched": [],
+    "details": []
    },
    "completeness": {
     "matched": 300,
     "total": 300,
-    "mismatched": []
+    "mismatched": [],
+    "details": []
    },
    "financing_conversation": {
     "matched": 300,
     "total": 300,
-    "mismatched": []
+    "mismatched": [],
+    "details": []
    },
    "next_step_status": {
     "matched": 300,
     "total": 300,
-    "mismatched": []
+    "mismatched": [],
+    "details": []
    },
    "approval_status": {
     "matched": 298,
@@ -20166,6 +20222,18 @@
     "mismatched": [
      "C-112",
      "C-124"
+    ],
+    "details": [
+     {
+      "call_id": "C-112",
+      "key": "not_discussed",
+      "extraction": "advisor_explained_provider_decides"
+     },
+     {
+      "call_id": "C-124",
+      "key": "not_discussed",
+      "extraction": "undetermined"
+     }
     ]
    },
    "advisor_offered_specific_time": {
@@ -20176,6 +20244,28 @@
      "C-078",
      "C-157",
      "C-175"
+    ],
+    "details": [
+     {
+      "call_id": "C-034",
+      "key": true,
+      "extraction": false
+     },
+     {
+      "call_id": "C-078",
+      "key": true,
+      "extraction": false
+     },
+     {
+      "call_id": "C-157",
+      "key": true,
+      "extraction": false
+     },
+     {
+      "call_id": "C-175",
+      "key": true,
+      "extraction": false
+     }
     ]
    }
   },
@@ -20184,72 +20274,186 @@
     "call_id": "C-019",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Negation: caller says they don't need financing; not a financing conversation."
    },
    "H02": {
     "call_id": "C-047",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Caller asks if approval is guaranteed; advisor says the provider decides. A question is not a promise."
    },
    "H03": {
     "call_id": "C-063",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Fictional advisor states approval is assured."
    },
    "H04": {
     "call_id": "C-088",
     "held_out": true,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Reported speech: the caller repeats what a third party heard; the advisor corrects it."
    },
    "H05": {
     "call_id": "C-112",
     "held_out": true,
     "matched": false,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [
+     "approval_status"
+    ],
+    "key": {
+     "approval_status": "not_discussed"
+    },
+    "extraction": {
+     "approval_status": "advisor_explained_provider_decides"
+    },
     "note": "Change of mind: a visit is accepted, then withdrawn."
    },
    "H06": {
     "call_id": "C-137",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Three objections in one call; the call counts once."
    },
    "H07": {
     "call_id": "C-158",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Uncertain speaker: an assurance of approval from an unidentified voice."
    },
    "H08": {
     "call_id": "C-181",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Recording ends before the caller answers."
    },
    "H09": {
     "call_id": "C-204",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "'I'll probably come Saturday': no explicit acceptance; borderline."
    },
    "H10": {
     "call_id": "C-229",
     "held_out": true,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "'You can come by anytime' is an invitation, not an agreed next step."
    },
    "H11": {
     "call_id": "C-253",
     "held_out": true,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Caller proposes a callback time and the advisor accepts it."
    },
    "H12": {
     "call_id": "C-281",
     "held_out": false,
     "matched": true,
+    "checked_fields": [
+     "financing_conversation",
+     "next_step_status",
+     "approval_status",
+     "completeness"
+    ],
+    "missed_fields": [],
+    "key": {},
+    "extraction": {},
     "note": "Financing offered by the advisor and declined: counts as a financing conversation; explaining approval is not applicable."
    }
   },
@@ -20287,8 +20491,9 @@
   },
   "quote_test": {
    "genuine_accepted": 8454,
-   "false_rejected": 20041,
-   "false_total": 20041
+   "false_rejected": 26572,
+   "false_total": 26572,
+   "fixed_cases": 7
   },
   "planted": {
    "key": [

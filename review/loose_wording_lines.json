@@ -1,0 +1,13 @@
+{
+ "_about": "For each call the extraction flagged as loose wording, the words that make the agreement loose. Picked by hand for the page, not by the extraction, and checked against the transcript by scripts/verify.py like every other quote (build.py stops if one is not found).",
+ "C-026": {"turn": 10, "speaker": "Caller", "quote": "so that could work. I'll tell him tonight"},
+ "C-069": {"turn": 10, "speaker": "Caller", "quote": "Probably. I'll try to make it."},
+ "C-080": {"turn": 8, "speaker": "Caller", "quote": "Yeah, that should work."},
+ "C-117": {"turn": 12, "speaker": "Caller", "quote": "Saturday at ten thirty... yes, I think we can do that."},
+ "C-134": {"turn": 10, "speaker": "Caller", "quote": "Thursday at five thirty... you know what, yes"},
+ "C-182": {"turn": 10, "speaker": "Caller", "quote": "I'd like to. Let me look at the numbers first."},
+ "C-204": {"turn": 8, "speaker": "Caller", "quote": "I'll probably come Saturday, maybe in the morning."},
+ "C-226": {"turn": 10, "speaker": "Caller", "quote": "I think we can do that."},
+ "C-239": {"turn": 10, "speaker": "Caller", "quote": "Yeah, that should work."},
+ "C-270": {"turn": 10, "speaker": "Caller", "quote": "Probably. I'll try to make it."}
+}
